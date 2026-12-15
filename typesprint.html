@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TypeSprint - Speed & Accuracy Trainer</title>
+
+    <!-- Connect CSS File -->
+    <link rel="stylesheet" href="typesprint.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>TypeSprint</h1>
+        <p>Speed Up Your Typing. Improve Your Accuracy.</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Typing Speed & Accuracy Trainer</h2>
+
+        <p class="instruction">
+            Type the following sentence as accurately and quickly as possible:
+        </p>
+
+        <div class="sentence" id="sentence">
+            The quick brown fox jumps over the lazy dog.
+        </div>
+
+        <textarea
+            id="typingArea"
+            placeholder="Click Start Practice and begin typing here..."
+            disabled
+            spellcheck="false"
+        ></textarea>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <p>Typing Progress</p>
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats">
+
+            <div class="stat-box">
+                <h3 id="timer">0</h3>
+                <p>Time (Seconds)</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="wpm">0</h3>
+                <p>Words Per Minute</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="accuracy">100%</h3>
+                <p>Accuracy</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="errors">0</h3>
+                <p>Errors</p>
+            </div>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <button id="startBtn">Start Practice</button>
+            <button id="resetBtn">Reset</button>
+        </div>
+
+        <!-- Result -->
+        <div id="result"></div>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 TypeSprint | Speed & Accuracy Trainer</p>
+    </footer>
+
+    <!-- Connect JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+
