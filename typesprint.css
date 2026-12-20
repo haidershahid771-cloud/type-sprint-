@@ -301,57 +301,91 @@ textarea:focus-visible {
     color: #b91c1c;
 }
 
-/* ===== MODULE 3: Progress & History ===== */
+/* ===== MODULE 3: Speed, Accuracy & Performance Tracking ===== */
 
-.history {
+[hidden] {
+    display: none !important;
+}
+
+.results {
     margin-top: 25px;
 }
 
-.history-title {
+.result-status {
+    text-align: center;
+    color: #475569;
+    margin: -10px 0 25px;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.summary-title {
     color: #1e293b;
     font-size: 18px;
     margin: 30px 0 12px;
 }
 
-.table-wrap {
-    overflow-x: auto;
+.levels-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-}
-
-th,
-td {
-    padding: 10px 12px;
-    text-align: left;
-    border-bottom: 1px solid #e2e8f0;
-    white-space: nowrap;
-}
-
-th {
-    color: #475569;
-    background: #eff6ff;
-}
-
-td.best {
-    color: #15803d;
-    font-weight: bold;
-}
-
-.history-empty {
+.level-card {
+    padding: 16px;
+    border-radius: 10px;
     text-align: center;
-    color: #64748b;
-    padding: 20px 0 0;
 }
 
-.history-empty[hidden],
-.table-wrap[hidden] {
-    display: none;
+.level-card p {
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: inherit;
 }
 
-.history .stats {
-    margin-top: 0;
+.level-card strong {
+    font-size: 22px;
+}
+
+.level-high {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.level-mid {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.level-low {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.summary-text {
+    color: #1e293b;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+.summary-tip {
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+    border-radius: 8px;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+
+    .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
 }

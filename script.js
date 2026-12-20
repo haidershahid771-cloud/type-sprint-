@@ -20,6 +20,24 @@ document.addEventListener("DOMContentLoaded", function () {
     const progressBar = document.getElementById("progressBar");
     const result = document.getElementById("result");
 
+    // Module 3 elements (results dashboard)
+
+    const resultsSection = document.getElementById("resultsSection");
+    const resultStatus = document.getElementById("resultStatus");
+    const resWpm = document.getElementById("resWpm");
+    const resAccuracy = document.getElementById("resAccuracy");
+    const resTime = document.getElementById("resTime");
+    const resCorrect = document.getElementById("resCorrect");
+    const resIncorrect = document.getElementById("resIncorrect");
+    const resTotal = document.getElementById("resTotal");
+    const speedCard = document.getElementById("speedCard");
+    const speedLevel = document.getElementById("speedLevel");
+    const accuracyCard = document.getElementById("accuracyCard");
+    const accuracyLevel = document.getElementById("accuracyLevel");
+    const summaryText = document.getElementById("summaryText");
+    const summaryTip = document.getElementById("summaryTip");
+    const tryAgainBtn = document.getElementById("tryAgainBtn");
+
     // Check HTML Elements
 
     if (
@@ -27,7 +45,9 @@ document.addEventListener("DOMContentLoaded", function () {
         !startBtn || !resetBtn || !newTextBtn ||
         !timerDisplay || !wpmDisplay ||
         !accuracyDisplay || !errorsDisplay ||
-        !progressBar || !result ||
+        !progressBar || !result || !resultsSection || !tryAgainBtn ||
+        !resWpm || !resAccuracy || !resTime || !resCorrect ||
+        !resIncorrect || !resTotal || !summaryText || !summaryTip ||
         typeButtons.length === 0 || timeButtons.length === 0
     ) {
         console.error("Error: HTML elements not found!");
@@ -217,6 +237,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         progressBar.style.width = "0%";
         result.innerText = "";
+        resultsSection.hidden = true;
 
         startBtn.innerText = "Start Test";
         startBtn.disabled = false;
@@ -375,14 +396,12 @@ document.addEventListener("DOMContentLoaded", function () {
         // Accuracy includes mistakes you already fixed
 
         const accuracy = totalKeystrokes > 0
-            ? ((totalKeystrokes - mistakes) / totalKeystrokes) * 100
+            ? calculateAccuracy(totalKeystrokes - mistakes, totalKeystrokes)
             : 100;
 
         // Words Per Minute = (correct characters / 5) / minutes
 
-        const wpm = elapsed >= 1
-            ? Math.round((counts.correct / 5) / (elapsed / 60))
-            : 0;
+        const wpm = calculateWpm(counts.correct, elapsed);
 
         const progress = Math.min(
             (counts.correct / text.length) * 100,
@@ -439,199 +458,161 @@ document.addEventListener("DOMContentLoaded", function () {
         setControlsLocked(false);
         renderText(typingArea.value);
 
-        // Module 3: save this result and check for a new best
-
-        const previousBest = getBestWpm();
-        const finalWpm = Number(wpmDisplay.innerText);
-
-        saveResult({
-            date: new Date().toISOString(),
-            type: textType,
-            limit: duration,
-            wpm: finalWpm,
-            accuracy: parseFloat(accuracyDisplay.innerText),
-            errors: mistakes,
-            time: Number(elapsed.toFixed(1))
-        });
-
-        if (finalWpm > previousBest) {
-            result.innerText += " New personal best!";
-        }
-
-        renderHistory();
+        showResults(reason, elapsed);
 
     }
+
+    // ===== MODULE 3: WPM Calculator =====
+
+    // Words Per Minute = (correct characters / 5) / minutes
+
+    function calculateWpm(correctChars, seconds) {
+
+        if (seconds < 1) {
+            return 0;
+        }
+
+        return Math.round((correctChars / 5) / (seconds / 60));
+
+    }
+
+    // ===== MODULE 3: Accuracy Calculator =====
+
+    // Accuracy % = correct characters / total characters typed * 100
+
+    function calculateAccuracy(correctChars, totalChars) {
+
+        if (totalChars === 0) {
+            return 0;
+        }
+
+        return (correctChars / totalChars) * 100;
+
+    }
+
+    // ===== MODULE 3: Performance Levels =====
+
+    function getSpeedLevel(wpm) {
+
+        if (wpm >= 80) return { label: "Excellent", css: "level-high" };
+        if (wpm >= 60) return { label: "Very Good", css: "level-high" };
+        if (wpm >= 40) return { label: "Good", css: "level-mid" };
+        if (wpm >= 20) return { label: "Average", css: "level-mid" };
+
+        return { label: "Beginner", css: "level-low" };
+
+    }
+
+    function getAccuracyLevel(accuracy) {
+
+        if (accuracy >= 97) return { label: "Excellent", css: "level-high" };
+        if (accuracy >= 90) return { label: "Good", css: "level-high" };
+        if (accuracy >= 80) return { label: "Fair", css: "level-mid" };
+
+        return { label: "Needs Work", css: "level-low" };
+
+    }
+
+    // ===== MODULE 3: Results Dashboard & Performance Summary =====
+
+    function showResults(reason, elapsed) {
+
+        // Correct and incorrect characters are counted per keystroke,
+        // so a mistake you fixed still counts as an error.
+
+        const total = totalKeystrokes;
+        const incorrect = mistakes;
+        const correct = total - incorrect;
+
+        const wpm = calculateWpm(compareText(typingArea.value).correct, elapsed);
+        const accuracy = calculateAccuracy(correct, total);
+
+        resultStatus.innerText = reason === "time"
+            ? "Time's up! Here is how you did."
+            : "You finished the whole text. Here is how you did.";
+
+        resWpm.innerText = wpm;
+        resAccuracy.innerText = accuracy.toFixed(1) + "%";
+        resTime.innerText = elapsed.toFixed(1) + "s";
+        resCorrect.innerText = correct;
+        resIncorrect.innerText = incorrect;
+        resTotal.innerText = total;
+
+        if (total === 0) {
+
+            // Nothing was typed
+
+            speedLevel.innerText = "-";
+            accuracyLevel.innerText = "-";
+            speedCard.className = "level-card";
+            accuracyCard.className = "level-card";
+
+            summaryText.innerText =
+                "You did not type anything before the test ended.";
+            summaryTip.innerText =
+                "Tip: click Start Test, then begin typing right away.";
+
+        } else {
+
+            const speed = getSpeedLevel(wpm);
+            const acc = getAccuracyLevel(accuracy);
+
+            speedLevel.innerText = speed.label;
+            speedCard.className = "level-card " + speed.css;
+            accuracyLevel.innerText = acc.label;
+            accuracyCard.className = "level-card " + acc.css;
+
+            summaryText.innerText =
+                "You typed " + wpm + " words per minute with " +
+                accuracy.toFixed(1) + "% accuracy in " + elapsed.toFixed(1) +
+                " seconds. Of the " + total + " characters you typed, " +
+                correct + " were correct and " + incorrect +
+                " were incorrect.";
+
+            // Tip based on the weaker area
+
+            if (accuracy < 90) {
+
+                summaryTip.innerText =
+                    "Tip: slow down a little and focus on accuracy first. " +
+                    "Speed comes naturally once your mistakes drop.";
+
+            } else if (wpm < 40) {
+
+                summaryTip.innerText =
+                    "Tip: your accuracy is strong. Keep practising " +
+                    "regularly to build speed.";
+
+            } else {
+
+                summaryTip.innerText =
+                    "Tip: great balance of speed and accuracy. Try a " +
+                    "paragraph or a shorter time limit for a bigger challenge.";
+
+            }
+
+        }
+
+        resultsSection.hidden = false;
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    }
+
+    // Try Again Button
+
+    tryAgainBtn.addEventListener("click", function () {
+
+        resetTest();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+    });
 
     // Reset Button
 
     resetBtn.addEventListener("click", resetTest);
 
-    // ===== MODULE 3: Progress Tracking (saved in this browser) =====
-
-    const bestWpmDisplay = document.getElementById("bestWpm");
-    const avgWpmDisplay = document.getElementById("avgWpm");
-    const avgAccuracyDisplay = document.getElementById("avgAccuracy");
-    const attemptsDisplay = document.getElementById("attempts");
-    const historyBody = document.getElementById("historyBody");
-    const historyWrap = document.getElementById("historyWrap");
-    const historyEmpty = document.getElementById("historyEmpty");
-    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
-
-    const STORAGE_KEY = "typesprint_history_v2";
-    const MAX_SAVED = 50;
-    const MAX_SHOWN = 10;
-
-    let memoryHistory = [];
-    let clearArmed = false;
-    let clearTimer = null;
-
-    function loadHistory() {
-
-        try {
-
-            const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
-
-            return Array.isArray(data) ? data : memoryHistory;
-
-        } catch (error) {
-
-            return memoryHistory;
-
-        }
-
-    }
-
-    function saveResult(entry) {
-
-        const history = loadHistory().concat([entry]).slice(-MAX_SAVED);
-
-        memoryHistory = history;
-
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-        } catch (error) {
-            console.error("Could not save history:", error);
-        }
-
-    }
-
-    function getBestWpm() {
-
-        return loadHistory().reduce(function (best, item) {
-            return Math.max(best, item.wpm);
-        }, 0);
-
-    }
-
-    function addCell(row, content, className) {
-
-        const cell = document.createElement("td");
-        cell.textContent = content;
-
-        if (className) {
-            cell.className = className;
-        }
-
-        row.appendChild(cell);
-
-    }
-
-    function renderHistory() {
-
-        const history = loadHistory();
-        const hasData = history.length > 0;
-
-        historyBody.innerHTML = "";
-        historyWrap.hidden = !hasData;
-        historyEmpty.hidden = hasData;
-        clearHistoryBtn.disabled = !hasData;
-
-        if (!hasData) {
-
-            bestWpmDisplay.innerText = "0";
-            avgWpmDisplay.innerText = "0";
-            avgAccuracyDisplay.innerText = "0%";
-            attemptsDisplay.innerText = "0";
-
-            return;
-
-        }
-
-        const best = getBestWpm();
-
-        const totalWpm = history.reduce(function (sum, item) {
-            return sum + item.wpm;
-        }, 0);
-
-        const totalAccuracy = history.reduce(function (sum, item) {
-            return sum + item.accuracy;
-        }, 0);
-
-        bestWpmDisplay.innerText = best;
-        avgWpmDisplay.innerText = Math.round(totalWpm / history.length);
-        avgAccuracyDisplay.innerText =
-            (totalAccuracy / history.length).toFixed(1) + "%";
-        attemptsDisplay.innerText = history.length;
-
-        // Newest first
-
-        history.slice(-MAX_SHOWN).reverse().forEach(function (item) {
-
-            const row = document.createElement("tr");
-            const date = new Date(item.date);
-
-            addCell(row, date.toLocaleDateString() + " " +
-                date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
-            addCell(row, item.type.charAt(0).toUpperCase() + item.type.slice(1));
-            addCell(row, item.limit + "s");
-            addCell(row, item.wpm, item.wpm === best ? "best" : "");
-            addCell(row, item.accuracy.toFixed(1) + "%");
-            addCell(row, item.errors);
-
-            historyBody.appendChild(row);
-
-        });
-
-    }
-
-    // Clear History Button (click twice to confirm)
-
-    function disarmClear() {
-
-        clearArmed = false;
-        clearTimeout(clearTimer);
-        clearHistoryBtn.innerText = "Clear History";
-
-    }
-
-    clearHistoryBtn.addEventListener("click", function () {
-
-        if (!clearArmed) {
-
-            clearArmed = true;
-            clearHistoryBtn.innerText = "Click again to confirm";
-            clearTimer = setTimeout(disarmClear, 4000);
-
-            return;
-
-        }
-
-        disarmClear();
-        memoryHistory = [];
-
-        try {
-            localStorage.removeItem(STORAGE_KEY);
-        } catch (error) {
-            console.error("Could not clear history:", error);
-        }
-
-        renderHistory();
-
-    });
-
     // Start Up
 
     loadText();
-    renderHistory();
 
 });

@@ -6,7 +6,9 @@
     Module 2  : Typing Test Functionality
                 (random text generator, typing input, countdown timer,
                  character comparison, real-time feedback, WPM)
-    Module 3  : Progress tracking (best/average WPM, accuracy, history)
+    Module 3  : Speed, Accuracy & Performance Tracking
+                (WPM and accuracy calculators, character counters,
+                 results dashboard, performance summary)
 -->
 <html lang="en">
 <head>
@@ -111,42 +113,68 @@
     </main>
 
 
-    <!-- ===== MODULE 3: Progress Tracking ===== -->
-    <section class="container history">
+    <!-- ===== MODULE 3: Results Dashboard & Performance Summary ===== -->
+    <section class="container results" id="resultsSection" hidden>
 
-        <h2>Your Progress</h2>
+        <h2>Test Results</h2>
 
-        <div class="stats">
-            <div class="stat-box"><h3 id="bestWpm">0</h3><p>Best WPM</p></div>
-            <div class="stat-box"><h3 id="avgWpm">0</h3><p>Average WPM</p></div>
-            <div class="stat-box"><h3 id="avgAccuracy">0%</h3><p>Average Accuracy</p></div>
-            <div class="stat-box"><h3 id="attempts">0</h3><p>Tests Completed</p></div>
+        <p class="result-status" id="resultStatus"></p>
+
+        <div class="results-grid">
+
+            <div class="stat-box">
+                <h3 id="resWpm">0</h3>
+                <p>Words Per Minute</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="resAccuracy">0%</h3>
+                <p>Accuracy</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="resTime">0s</h3>
+                <p>Time Taken</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="resCorrect">0</h3>
+                <p>Correct Characters</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="resIncorrect">0</h3>
+                <p>Incorrect Characters</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="resTotal">0</h3>
+                <p>Total Characters Typed</p>
+            </div>
+
         </div>
 
-        <h3 class="history-title">Last 10 Tests</h3>
+        <h3 class="summary-title">Performance Summary</h3>
 
-        <div class="table-wrap" id="historyWrap" hidden>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Text</th>
-                        <th>Time Limit</th>
-                        <th>WPM</th>
-                        <th>Accuracy</th>
-                        <th>Errors</th>
-                    </tr>
-                </thead>
-                <tbody id="historyBody"></tbody>
-            </table>
+        <div class="levels-row">
+
+            <div class="level-card" id="speedCard">
+                <p>Speed Level</p>
+                <strong id="speedLevel">-</strong>
+            </div>
+
+            <div class="level-card" id="accuracyCard">
+                <p>Accuracy Level</p>
+                <strong id="accuracyLevel">-</strong>
+            </div>
+
         </div>
 
-        <p id="historyEmpty" class="history-empty">
-            No tests yet. Finish a typing test and your result will appear here.
-        </p>
+        <p class="summary-text" id="summaryText"></p>
+        <p class="summary-tip" id="summaryTip"></p>
 
         <div class="buttons">
-            <button id="clearHistoryBtn" class="secondary-btn">Clear History</button>
+            <button id="tryAgainBtn">Try Again</button>
         </div>
 
     </section>
