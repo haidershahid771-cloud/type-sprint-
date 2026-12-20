@@ -209,3 +209,149 @@ footer {
         font-size: 30px;
     }
 }
+
+/* ===== MODULE 2: Typing Test Functionality ===== */
+
+/* Test Options (text type, time limit, new text) */
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.option-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.option-label {
+    color: #475569;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.choice-btn {
+    padding: 9px 16px;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-size: 15px;
+}
+
+.choice-btn:hover {
+    background: #cbd5e1;
+}
+
+.choice-btn.active,
+.choice-btn.active:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.secondary-btn {
+    padding: 9px 18px;
+    background: #64748b;
+    font-size: 15px;
+}
+
+.secondary-btn:hover {
+    background: #475569;
+}
+
+button:disabled,
+button:disabled:hover {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+/* Real-time Character Feedback */
+
+.sentence {
+    overflow-wrap: anywhere;
+}
+
+.char-correct {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.char-wrong {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.char-current {
+    border-bottom: 3px solid #2563eb;
+}
+
+/* Countdown warning (last 10 seconds) */
+
+.stat-box h3.time-low {
+    color: #b91c1c;
+}
+
+/* ===== MODULE 3: Progress & History ===== */
+
+.history {
+    margin-top: 25px;
+}
+
+.history-title {
+    color: #1e293b;
+    font-size: 18px;
+    margin: 30px 0 12px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+th {
+    color: #475569;
+    background: #eff6ff;
+}
+
+td.best {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.history-empty {
+    text-align: center;
+    color: #64748b;
+    padding: 20px 0 0;
+}
+
+.history-empty[hidden],
+.table-wrap[hidden] {
+    display: none;
+}
+
+.history .stats {
+    margin-top: 0;
+}

@@ -1,5 +1,13 @@
-
 <!DOCTYPE html>
+<!--
+    Project   : FED-09 - TypeSprint Speed & Accuracy Trainer
+    Name      : Muhammad Haider Ali
+    Internship: ZYNVEX-CERT-2521
+    Module 2  : Typing Test Functionality
+                (random text generator, typing input, countdown timer,
+                 character comparison, real-time feedback, WPM)
+    Module 3  : Progress tracking (best/average WPM, accuracy, history)
+-->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -22,19 +30,39 @@
 
         <h2>Typing Speed & Accuracy Trainer</h2>
 
+        <!-- Test Options -->
+        <div class="options">
+
+            <div class="option-group" role="group" aria-label="Text type">
+                <span class="option-label">Text:</span>
+                <button class="choice-btn type-btn active" data-type="sentence">Sentence</button>
+                <button class="choice-btn type-btn" data-type="paragraph">Paragraph</button>
+            </div>
+
+            <div class="option-group" role="group" aria-label="Time limit">
+                <span class="option-label">Time:</span>
+                <button class="choice-btn time-btn" data-time="30">30s</button>
+                <button class="choice-btn time-btn active" data-time="60">60s</button>
+                <button class="choice-btn time-btn" data-time="120">120s</button>
+            </div>
+
+            <button id="newTextBtn" class="secondary-btn">New Text</button>
+
+        </div>
+
         <p class="instruction">
-            Type the following sentence as accurately and quickly as possible:
+            Type the following text as accurately and quickly as possible:
         </p>
 
-        <div class="sentence" id="sentence">
-            The quick brown fox jumps over the lazy dog.
-        </div>
+        <div class="sentence" id="sentence"></div>
 
         <textarea
             id="typingArea"
-            placeholder="Click Start Practice and begin typing here..."
+            placeholder="Click Start Test and begin typing here..."
             disabled
             spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
         ></textarea>
 
         <!-- Progress Bar -->
@@ -50,8 +78,8 @@
         <div class="stats">
 
             <div class="stat-box">
-                <h3 id="timer">0</h3>
-                <p>Time (Seconds)</p>
+                <h3 id="timer">60</h3>
+                <p>Time Left (Seconds)</p>
             </div>
 
             <div class="stat-box">
@@ -73,18 +101,59 @@
 
         <!-- Buttons -->
         <div class="buttons">
-            <button id="startBtn">Start Practice</button>
+            <button id="startBtn">Start Test</button>
             <button id="resetBtn">Reset</button>
         </div>
 
         <!-- Result -->
-        <div id="result"></div>
+        <div id="result" role="status"></div>
 
     </main>
 
 
+    <!-- ===== MODULE 3: Progress Tracking ===== -->
+    <section class="container history">
+
+        <h2>Your Progress</h2>
+
+        <div class="stats">
+            <div class="stat-box"><h3 id="bestWpm">0</h3><p>Best WPM</p></div>
+            <div class="stat-box"><h3 id="avgWpm">0</h3><p>Average WPM</p></div>
+            <div class="stat-box"><h3 id="avgAccuracy">0%</h3><p>Average Accuracy</p></div>
+            <div class="stat-box"><h3 id="attempts">0</h3><p>Tests Completed</p></div>
+        </div>
+
+        <h3 class="history-title">Last 10 Tests</h3>
+
+        <div class="table-wrap" id="historyWrap" hidden>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Text</th>
+                        <th>Time Limit</th>
+                        <th>WPM</th>
+                        <th>Accuracy</th>
+                        <th>Errors</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </div>
+
+        <p id="historyEmpty" class="history-empty">
+            No tests yet. Finish a typing test and your result will appear here.
+        </p>
+
+        <div class="buttons">
+            <button id="clearHistoryBtn" class="secondary-btn">Clear History</button>
+        </div>
+
+    </section>
+
     <footer>
         <p>© 2026 TypeSprint | Speed & Accuracy Trainer</p>
+        <p>Muhammad Haider Ali | Internship ID: ZYNVEX-CERT-2521 | Project: FED-09</p>
     </footer>
 
     <!-- Connect JavaScript File -->
@@ -92,4 +161,3 @@
 
 </body>
 </html>
-
