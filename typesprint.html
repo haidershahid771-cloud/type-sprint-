@@ -1,15 +1,5 @@
+
 <!DOCTYPE html>
-<!--
-    Project   : FED-09 - TypeSprint Speed & Accuracy Trainer
-    Name      : Muhammad Haider Ali
-    Internship: ZYNVEX-CERT-2521
-    Module 2  : Typing Test Functionality
-                (random text generator, typing input, countdown timer,
-                 character comparison, real-time feedback, WPM)
-    Module 3  : Speed, Accuracy & Performance Tracking
-                (WPM and accuracy calculators, character counters,
-                 results dashboard, performance summary)
--->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -32,39 +22,19 @@
 
         <h2>Typing Speed & Accuracy Trainer</h2>
 
-        <!-- Test Options -->
-        <div class="options">
-
-            <div class="option-group" role="group" aria-label="Text type">
-                <span class="option-label">Text:</span>
-                <button class="choice-btn type-btn active" data-type="sentence">Sentence</button>
-                <button class="choice-btn type-btn" data-type="paragraph">Paragraph</button>
-            </div>
-
-            <div class="option-group" role="group" aria-label="Time limit">
-                <span class="option-label">Time:</span>
-                <button class="choice-btn time-btn" data-time="30">30s</button>
-                <button class="choice-btn time-btn active" data-time="60">60s</button>
-                <button class="choice-btn time-btn" data-time="120">120s</button>
-            </div>
-
-            <button id="newTextBtn" class="secondary-btn">New Text</button>
-
-        </div>
-
         <p class="instruction">
-            Type the following text as accurately and quickly as possible:
+            Type the following sentence as accurately and quickly as possible:
         </p>
 
-        <div class="sentence" id="sentence"></div>
+        <div class="sentence" id="sentence">
+            The quick brown fox jumps over the lazy dog.
+        </div>
 
         <textarea
             id="typingArea"
-            placeholder="Click Start Test and begin typing here..."
+            placeholder="Click Start Practice and begin typing here..."
             disabled
             spellcheck="false"
-            autocomplete="off"
-            autocapitalize="off"
         ></textarea>
 
         <!-- Progress Bar -->
@@ -80,8 +50,8 @@
         <div class="stats">
 
             <div class="stat-box">
-                <h3 id="timer">60</h3>
-                <p>Time Left (Seconds)</p>
+                <h3 id="timer">0</h3>
+                <p>Time (Seconds)</p>
             </div>
 
             <div class="stat-box">
@@ -103,85 +73,33 @@
 
         <!-- Buttons -->
         <div class="buttons">
-            <button id="startBtn">Start Test</button>
+            <button id="startBtn">Start Practice</button>
             <button id="resetBtn">Reset</button>
         </div>
 
         <!-- Result -->
-        <div id="result" role="status"></div>
+        <div id="result"></div>
 
     </main>
 
-
-    <!-- ===== MODULE 3: Results Dashboard & Performance Summary ===== -->
-    <section class="container results" id="resultsSection" hidden>
-
-        <h2>Test Results</h2>
-
-        <p class="result-status" id="resultStatus"></p>
-
-        <div class="results-grid">
-
-            <div class="stat-box">
-                <h3 id="resWpm">0</h3>
-                <p>Words Per Minute</p>
-            </div>
-
-            <div class="stat-box">
-                <h3 id="resAccuracy">0%</h3>
-                <p>Accuracy</p>
-            </div>
-
-            <div class="stat-box">
-                <h3 id="resTime">0s</h3>
-                <p>Time Taken</p>
-            </div>
-
-            <div class="stat-box">
-                <h3 id="resCorrect">0</h3>
-                <p>Correct Characters</p>
-            </div>
-
-            <div class="stat-box">
-                <h3 id="resIncorrect">0</h3>
-                <p>Incorrect Characters</p>
-            </div>
-
-            <div class="stat-box">
-                <h3 id="resTotal">0</h3>
-                <p>Total Characters Typed</p>
-            </div>
-
-        </div>
-
-        <h3 class="summary-title">Performance Summary</h3>
-
-        <div class="levels-row">
-
-            <div class="level-card" id="speedCard">
-                <p>Speed Level</p>
-                <strong id="speedLevel">-</strong>
-            </div>
-
-            <div class="level-card" id="accuracyCard">
-                <p>Accuracy Level</p>
-                <strong id="accuracyLevel">-</strong>
-            </div>
-
-        </div>
-
-        <p class="summary-text" id="summaryText"></p>
-        <p class="summary-tip" id="summaryTip"></p>
-
+    <!-- Module 4: Practice History -->
+    <section class="container history">
+        <h2>Practice History</h2>
+        <p class="instruction" id="historySummary"></p>
+        <table>
+            <thead>
+                <tr><th>Date</th><th>Time (s)</th><th>WPM</th><th>Accuracy</th></tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+        </table>
         <div class="buttons">
-            <button id="tryAgainBtn">Try Again</button>
+            <button id="clearHistoryBtn">Clear History</button>
         </div>
-
     </section>
+
 
     <footer>
         <p>© 2026 TypeSprint | Speed & Accuracy Trainer</p>
-        <p>Muhammad Haider Ali | Internship ID: ZYNVEX-CERT-2521 | Project: FED-09</p>
     </footer>
 
     <!-- Connect JavaScript File -->
@@ -189,3 +107,4 @@
 
 </body>
 </html>
+

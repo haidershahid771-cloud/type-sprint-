@@ -184,6 +184,28 @@ button:hover {
     font-weight: bold;
 }
 
+/* Practice History */
+
+.history {
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    color: #1e293b;
+}
+
+th, td {
+    padding: 10px 6px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #eff6ff;
+}
+
 /* Footer */
 
 footer {
@@ -208,184 +230,4 @@ footer {
     header h1 {
         font-size: 30px;
     }
-}
-
-/* ===== MODULE 2: Typing Test Functionality ===== */
-
-/* Test Options (text type, time limit, new text) */
-
-.options {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.option-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.option-label {
-    color: #475569;
-    font-size: 15px;
-    font-weight: bold;
-}
-
-.choice-btn {
-    padding: 9px 16px;
-    background: #e2e8f0;
-    color: #1e293b;
-    font-size: 15px;
-}
-
-.choice-btn:hover {
-    background: #cbd5e1;
-}
-
-.choice-btn.active,
-.choice-btn.active:hover {
-    background: #2563eb;
-    color: white;
-}
-
-.secondary-btn {
-    padding: 9px 18px;
-    background: #64748b;
-    font-size: 15px;
-}
-
-.secondary-btn:hover {
-    background: #475569;
-}
-
-button:disabled,
-button:disabled:hover {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-button:focus-visible,
-textarea:focus-visible {
-    outline: 3px solid #93c5fd;
-    outline-offset: 2px;
-}
-
-/* Real-time Character Feedback */
-
-.sentence {
-    overflow-wrap: anywhere;
-}
-
-.char-correct {
-    color: #15803d;
-    background: #dcfce7;
-}
-
-.char-wrong {
-    color: #b91c1c;
-    background: #fee2e2;
-}
-
-.char-current {
-    border-bottom: 3px solid #2563eb;
-}
-
-/* Countdown warning (last 10 seconds) */
-
-.stat-box h3.time-low {
-    color: #b91c1c;
-}
-
-/* ===== MODULE 3: Speed, Accuracy & Performance Tracking ===== */
-
-[hidden] {
-    display: none !important;
-}
-
-.results {
-    margin-top: 25px;
-}
-
-.result-status {
-    text-align: center;
-    color: #475569;
-    margin: -10px 0 25px;
-}
-
-.results-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-}
-
-.summary-title {
-    color: #1e293b;
-    font-size: 18px;
-    margin: 30px 0 12px;
-}
-
-.levels-row {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.level-card {
-    padding: 16px;
-    border-radius: 10px;
-    text-align: center;
-}
-
-.level-card p {
-    font-size: 14px;
-    margin-bottom: 6px;
-    color: inherit;
-}
-
-.level-card strong {
-    font-size: 22px;
-}
-
-.level-high {
-    background: #dcfce7;
-    color: #15803d;
-}
-
-.level-mid {
-    background: #dbeafe;
-    color: #1d4ed8;
-}
-
-.level-low {
-    background: #fef3c7;
-    color: #b45309;
-}
-
-.summary-text {
-    color: #1e293b;
-    line-height: 1.7;
-    margin-top: 18px;
-}
-
-.summary-tip {
-    margin-top: 12px;
-    padding: 14px 16px;
-    background: #eff6ff;
-    border-left: 5px solid #2563eb;
-    border-radius: 8px;
-    color: #1e293b;
-    line-height: 1.6;
-}
-
-@media (max-width: 600px) {
-
-    .results-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
 }
