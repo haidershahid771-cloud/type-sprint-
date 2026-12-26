@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TypeSprint - Speed & Accuracy Trainer</title>
+
+    <!-- Connect CSS File -->
+    <style>
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    min-height: 100vh;
+    padding: 25px;
+}
+
+/* Header */
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 40px;
+    color: #1d4ed8;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #475569;
+    font-size: 16px;
+}
+
+/* Main Container */
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #1e293b;
+    margin-bottom: 25px;
+}
+
+/* Instruction */
+
+.instruction {
+    color: #475569;
+    margin-bottom: 12px;
+}
+
+/* Typing Sentence */
+
+.sentence {
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* Text Area */
+
+textarea {
+    width: 100%;
+    height: 140px;
+    padding: 15px;
+    font-size: 17px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #2563eb;
+}
+
+textarea:disabled {
+    background: #f1f5f9;
+    cursor: not-allowed;
+}
+
+/* Progress Bar */
+
+.progress-container {
+    margin-top: 20px;
+}
+
+.progress-container p {
+    margin-bottom: 8px;
+    color: #475569;
+}
+
+.progress {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #2563eb;
+    transition: width 0.2s;
+}
+
+/* Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.stat-box {
+    background: #eff6ff;
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.stat-box h3 {
+    font-size: 27px;
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+.stat-box p {
+    font-size: 14px;
+    color: #475569;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#resetBtn {
+    background: #64748b;
+}
+
+#resetBtn:hover {
+    background: #475569;
+}
+
+/* Result Message */
+
+#result {
+    text-align: center;
+    margin-top: 25px;
+    color: #15803d;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Practice History */
+
+.history {
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    color: #1e293b;
+}
+
+th, td {
+    padding: 10px 6px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #eff6ff;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <header>
+        <h1>TypeSprint</h1>
+        <p>Speed Up Your Typing. Improve Your Accuracy.</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Typing Speed & Accuracy Trainer</h2>
+
+        <p class="instruction">
+            Type the following sentence as accurately and quickly as possible:
+        </p>
+
+        <div class="sentence" id="sentence">
+            The quick brown fox jumps over the lazy dog.
+        </div>
+
+        <textarea
+            id="typingArea"
+            placeholder="Click Start Practice and begin typing here..."
+            disabled
+            spellcheck="false"
+        ></textarea>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <p>Typing Progress</p>
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats">
+
+            <div class="stat-box">
+                <h3 id="timer">0</h3>
+                <p>Time (Seconds)</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="wpm">0</h3>
+                <p>Words Per Minute</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="accuracy">100%</h3>
+                <p>Accuracy</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="errors">0</h3>
+                <p>Errors</p>
+            </div>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <button id="startBtn">Start Practice</button>
+            <button id="resetBtn">Reset</button>
+        </div>
+
+        <!-- Result -->
+        <div id="result"></div>
+
+    </main>
+
+    <!-- Module 4: Practice History -->
+    <section class="container history">
+        <h2>Practice History</h2>
+        <p class="instruction" id="historySummary"></p>
+        <table>
+            <thead>
+                <tr><th>Date</th><th>Time (s)</th><th>WPM</th><th>Accuracy</th></tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+        </table>
+        <div class="buttons">
+            <button id="clearHistoryBtn">Clear History</button>
+        </div>
+    </section>
+
+
+    <footer>
+        <p>© 2026 TypeSprint | Speed & Accuracy Trainer</p>
+    </footer>
+
+    <!-- Connect JavaScript File -->
+    <script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Get HTML Elements
+
+    const sentenceElement = document.getElementById("sentence");
+    const typingArea = document.getElementById("typingArea");
+
+    const startBtn = document.getElementById("startBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const timerDisplay = document.getElementById("timer");
+    const wpmDisplay = document.getElementById("wpm");
+    const accuracyDisplay = document.getElementById("accuracy");
+    const errorsDisplay = document.getElementById("errors");
+
+    const progressBar = document.getElementById("progressBar");
+    const result = document.getElementById("result");
+
+    // Check HTML Elements
+
+    if (
+        !sentenceElement || !typingArea ||
+        !startBtn || !resetBtn ||
+        !timerDisplay || !wpmDisplay ||
+        !accuracyDisplay || !errorsDisplay ||
+        !progressBar || !result
+    ) {
+        console.error("Error: HTML elements not found!");
+        return;
+    }
+
+    // Variables
+
+    const sentence = sentenceElement.innerText.trim();
+
+    let time = 0;
+    let timer = null;
+    let started = false;
+    let finished = false;
+    let startTime = 0;
+
+    // Module 4: Practice History
+
+    const historyBody = document.getElementById("historyBody");
+    const historySummary = document.getElementById("historySummary");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+    let history = [];
+
+    try {
+        history = JSON.parse(localStorage.getItem("typesprintHistory")) || [];
+    } catch (e) {
+        history = [];
+    }
+
+    function saveHistory() {
+        try {
+            localStorage.setItem("typesprintHistory", JSON.stringify(history));
+        } catch (e) {
+            console.warn("History could not be saved.");
+        }
+    }
+
+    function showHistory() {
+
+        historyBody.innerHTML = "";
+
+        history.forEach(function (item) {
+            const row = historyBody.insertRow();
+            [item.date, item.time, item.wpm, item.accuracy].forEach(function (value) {
+                row.insertCell().textContent = value;
+            });
+        });
+
+        historySummary.textContent = history.length
+            ? "Best speed in your last " + history.length + " attempt(s): " +
+              Math.max(...history.map(item => item.wpm)) + " WPM"
+            : "Complete a practice to see your results here.";
+
+    }
+
+    clearHistoryBtn.addEventListener("click", function () {
+        history = [];
+        saveHistory();
+        showHistory();
+    });
+
+    showHistory();
+
+    // Start Practice Button
+
+    startBtn.addEventListener("click", function () {
+
+        if (started || finished) {
+            return;
+        }
+
+        started = true;
+        startTime = Date.now();
+
+        typingArea.disabled = false;
+        typingArea.focus();
+
+        startBtn.innerText = "Practice Started";
+
+        // Start Timer
+
+        timer = setInterval(function () {
+
+            time++;
+
+            timerDisplay.innerText = time;
+
+            calculateResults();
+
+        }, 1000);
+
+    });
+
+    // Typing Input Event
+
+    typingArea.addEventListener("input", function () {
+
+        if (!started || finished) {
+            return;
+        }
+
+        calculateResults();
+
+        // Check Sentence Completion
+
+        if (typingArea.value === sentence) {
+
+            clearInterval(timer);
+
+            finished = true;
+            started = false;
+
+            typingArea.disabled = true;
+
+            result.innerText =
+                "Congratulations! Practice Completed!";
+
+            startBtn.innerText = "Completed";
+
+            // Save this attempt (newest first, keep 10)
+
+            history.unshift({
+                date: new Date().toLocaleString(),
+                time: ((Date.now() - startTime) / 1000).toFixed(1),
+                wpm: Number(wpmDisplay.innerText),
+                accuracy: accuracyDisplay.innerText
+            });
+            history = history.slice(0, 10);
+            saveHistory();
+            showHistory();
+
+        }
+
+    });
+
+    // Calculate WPM, Accuracy and Errors
+
+    function calculateResults() {
+
+        const typedText = typingArea.value;
+
+        let correct = 0;
+        let errors = 0;
+
+        // Check Correct and Incorrect Characters
+
+        for (let i = 0; i < typedText.length; i++) {
+
+            if (
+                i < sentence.length &&
+                typedText[i] === sentence[i]
+            ) {
+
+                correct++;
+
+            } else {
+
+                errors++;
+
+            }
+
+        }
+
+        // Calculate Accuracy
+
+        const accuracy = typedText.length > 0
+            ? (correct / typedText.length) * 100
+            : 100;
+
+        // Calculate Words Per Minute
+
+        const seconds = (Date.now() - startTime) / 1000;
+
+        const wpm = seconds > 0
+            ? Math.round((typedText.length / 5) / (seconds / 60))
+            : 0;
+
+        // Calculate Typing Progress
+
+        const progress = Math.min(
+            (typedText.length / sentence.length) * 100,
+            100
+        );
+
+        // Display Results
+
+        wpmDisplay.innerText = wpm;
+
+        accuracyDisplay.innerText =
+            accuracy.toFixed(1) + "%";
+
+        errorsDisplay.innerText = errors;
+
+        progressBar.style.width = progress + "%";
+
+    }
+
+    // Reset Practice Button
+
+    resetBtn.addEventListener("click", function () {
+
+        // Stop Timer
+
+        clearInterval(timer);
+
+        // Reset Variables
+
+        time = 0;
+        started = false;
+        finished = false;
+
+        // Clear Text Area
+
+        typingArea.value = "";
+        typingArea.disabled = true;
+
+        // Reset Statistics
+
+        timerDisplay.innerText = "0";
+        wpmDisplay.innerText = "0";
+        accuracyDisplay.innerText = "100%";
+        errorsDisplay.innerText = "0";
+
+        // Reset Progress Bar
+
+        progressBar.style.width = "0%";
+
+        // Clear Result
+
+        result.innerText = "";
+
+        // Reset Start Button
+
+        startBtn.innerText = "Start Practice";
+
+    });
+
+});
+</script>
+
+</body>
+</html>
+
